@@ -20,7 +20,7 @@
     <div class="topline">
       <div class="shell topline-inner">
         <span>Ihr Reinigungsservice aus Jevenstedt</span>
-        <a href="mailto:aundh.reinigungsservice@gmail.com">aundh.reinigungsservice@gmail.com</a>
+        <a href="#address">aundh.reinigungsservice@gmail.com</a>
       </div>
     </div>
     <div class="shell nav-wrap">
@@ -181,13 +181,13 @@
           <p>Beschreiben Sie kurz, welche Reinigung Sie benötigen. Wir melden uns per E-Mail bei Ihnen.</p>
           <div class="email-block">
             <span class="email-icon" aria-hidden="true">✉</span>
-            <div><small>Schreiben Sie uns direkt</small><a href="mailto:aundh.reinigungsservice@gmail.com">aundh.reinigungsservice@gmail.com</a></div>
+            <div><small>Schreiben Sie uns direkt</small><a href="#address">aundh.reinigungsservice@gmail.com</a></div>
           </div>
-          <a class="button button-gold" href="mailto:aundh.reinigungsservice@gmail.com?subject=Anfrage%20an%20A%20%26%20H%20Reinigungsservice">E-Mail öffnen <span aria-hidden="true">↗</span></a>
+          <a class="button button-gold" href="#address">Adresse prüfen &amp; Anfrage stellen <span aria-hidden="true">↗</span></a>
         </div>
         <form class="contact-form" id="contact-form">
           <h3>Unverbindliche Anfrage</h3>
-          <p class="form-intro">Das Formular erstellt eine E-Mail in Ihrem Mailprogramm. Es werden keine Daten auf dieser Website gespeichert.</p>
+          <p class="form-intro">Bitte gib eine vollständige Einsatzadresse an. Vor dem Öffnen deiner E-Mail wird sie mit einem Kartendienst abgeglichen. Die Website speichert deine Angaben nicht.</p>
           <label for="name">Ihr Name <span aria-hidden="true">*</span></label>
           <input id="name" name="name" autocomplete="name" required>
           <label for="email">Ihre E-Mail-Adresse <span aria-hidden="true">*</span></label>
@@ -202,14 +202,10 @@
             <option>Haushaltsreinigung</option>
             <option>Sonstige Anfrage</option>
           </select>
-          <label for="address">Einsatzadresse in Schleswig-Holstein</label>
-          <input id="address" name="address" autocomplete="street-address" placeholder="Straße, Hausnummer, PLZ und Ort">
-          <p class="address-help">Bitte frei eingeben. Die Prüfung gleicht die Adresse mit einem Kartendienst ab; sie ist keine amtliche Zustell- oder Existenzbestätigung.</p>
-          <label class="address-consent" for="address-consent">
-            <input id="address-consent" name="address-consent" type="checkbox">
-            <span>Ich bin einverstanden, dass meine Adresse zur Prüfung an Photon (photon.komoot.io, OpenStreetMap-Daten) übermittelt wird.</span>
-          </label>
-          <button class="address-check button button-quiet" id="check-address" type="button">Adresse in Schleswig-Holstein prüfen</button>
+          <label for="address">Vollständige Einsatzadresse <span aria-hidden="true">*</span></label>
+          <input id="address" name="address" autocomplete="street-address" placeholder="z. B. Dorfstraße 12, 24808 Jevenstedt" aria-describedby="address-help address-status" required>
+          <p class="address-help" id="address-help">Straße, Hausnummer, fünfstellige PLZ und Ort sind erforderlich. Mit „Adresse prüfen“ oder beim Absenden wird die Adresse an Photon (photon.komoot.io, OpenStreetMap-Daten) zur Prüfung übermittelt. Das Ergebnis ist keine amtliche Bestätigung.</p>
+          <button class="address-check button button-quiet" id="check-address" type="button">Adresse prüfen</button>
           <p class="form-status address-status" id="address-status" aria-live="polite"></p>
           <label for="message">Ihre Nachricht <span aria-hidden="true">*</span></label>
           <textarea id="message" name="message" rows="4" required placeholder="Zum Beispiel: Ort, Räume und gewünschter Zeitraum"></textarea>
@@ -239,7 +235,7 @@
               24808 Jevenstedt<br>
               Deutschland
             </address>
-            <p>Kontakt: <a href="mailto:aundh.reinigungsservice@gmail.com">aundh.reinigungsservice@gmail.com</a></p>
+            <p>Kontakt: <a href="#address">aundh.reinigungsservice@gmail.com</a></p>
             <p>Einzelunternehmen. Kein Eintrag im Handelsregister.</p>
             <p class="legal-small">Vor Veröffentlichung noch auf Vollständigkeit prüfen. Die beantragte USt-IdNr. erst nach Erteilung und nur, falls erforderlich, ergänzen. Weitere Pflichtangaben können von deiner konkreten Situation abhängen.</p>
           </article>
@@ -248,11 +244,11 @@
             <h3>Datenschutz – noch zu prüfen</h3>
             <p>Beim Besuch werden technische Zugriffsdaten durch den Hosting-Anbieter verarbeitet. GitHub Pages ist als Hosting geplant; vor Veröffentlichung müssen Anbieterinformationen und tatsächliche Konfiguration geprüft werden.</p>
             <p>Das Anfrageformular öffnet das E-Mail-Programm der anfragenden Person. Wenn eine Anfrage per E-Mail eingeht, werden die darin enthaltenen Angaben im Gmail-Postfach bearbeitet und unverbindliche Anfragen nach 30 Tagen gelöscht.</p>
-            <p>Nach ausdrücklicher Zustimmung wird die eingegebene Einsatzadresse an Photon (photon.komoot.io) zur Kartenabfrage übermittelt. Fotos von Unsplash und Google Fonts werden derzeit ebenfalls extern geladen.</p>
+            <p>Wenn die Adresse geprüft oder die Anfrage abgesendet wird, übermittelt der Browser die eingegebene Einsatzadresse an Photon (photon.komoot.io) zur Abfrage von OpenStreetMap-Kartendaten. Die Prüfung ist erforderlich, um das Formular abzusenden. Fotos von Unsplash und Google Fonts werden derzeit ebenfalls extern geladen.</p>
             <p class="legal-small">Vor Veröffentlichung Datenschutzhinweise vervollständigen und die Datenverarbeitung der tatsächlich genutzten Anbieter prüfen.</p>
           </article>
         </div>
-        <p class="legal-note">Hinweis: Die im Impressum angegebene Anschrift ist deine Privatadresse und wird beim Veröffentlichen öffentlich sichtbar. Dieser Entwurf ist keine Rechtsberatung und ersetzt nicht die Prüfung, ob zusätzliche Angaben für deinen konkreten Betrieb erforderlich sind.</p>
+        <p class="legal-note">Hinweis: Die im Impressum angegebene Anschrift ist deine Privatadresse und wird beim Veröffentlichen öffentlich sichtbar. Photon ist ein externer Dienst; seine Datenschutzhinweise müssen vor Veröffentlichung geprüft und in der Datenschutzerklärung berücksichtigt werden. Dieser Entwurf ist keine Rechtsberatung und ersetzt nicht die Prüfung, ob zusätzliche Angaben für deinen konkreten Betrieb erforderlich sind.</p>
       </div>
     </section>
   </main>
@@ -269,7 +265,7 @@
         </span>
       </a>
       <p>Mit Sorgfalt für saubere Räume.<br>Jevenstedt · Schleswig-Holstein</p>
-      <a class="footer-email" href="mailto:aundh.reinigungsservice@gmail.com">aundh.reinigungsservice@gmail.com</a>
+      <a class="footer-email" href="#address">aundh.reinigungsservice@gmail.com</a>
     </div>
     <div class="shell footer-bottom">
       <span>© <span id="current-year">2026</span> A &amp; H Reinigungsservice</span>

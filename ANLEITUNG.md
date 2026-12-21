@@ -46,7 +46,7 @@ Das Layout der Karten entsteht automatisch aus dem CSS-Raster in `styles.css`.
 
 ## Anfrageformular
 
-Das Formular speichert oder überträgt keine Daten selbst. Es bereitet eine E-Mail vor und öffnet das Mailprogramm der anfragenden Person. Ein funktionierendes Mailprogramm ist dafür nötig. Die Adressprüfung ist freiwillig: Nach Zustimmung wird die Adresse beim Verlassen des Feldes automatisch oder per Klick auf den Prüfknopf an Photon (Kartensuche auf Basis von OpenStreetMap-Daten) gesendet. Das ist eine Kartenabfrage, keine KI und keine amtliche Bestätigung; der Dienst kann eine Adresse übersehen oder falsch zuordnen. Wenn die Prüfung nicht klappt, kann die Anfrage trotzdem per E-Mail gestellt werden. Für automatischen Versand oder Speicherung wäre ein eigener Formular-/Serverdienst erforderlich; dieser Entwurf bindet keinen solchen Dienst ein.
+Das Formular speichert keine Angaben auf der Website. Es prüft vor dem Öffnen einer E-Mail, ob die Einsatzadresse Straße, Hausnummer, fünfstellige PLZ und Ort enthält, und fragt Photon (Kartensuche auf Basis von OpenStreetMap-Daten) nach einem passenden Treffer. Die Prüfung startet per Klick auf „Adresse prüfen“ oder automatisch beim Absenden. Das ist eine Kartenabfrage, keine KI und keine amtliche Bestätigung; der Dienst kann eine Adresse übersehen oder falsch zuordnen. Die Adresse wird dafür an Photon übermittelt. Liegt ein gefundener Treffer außerhalb Schleswig-Holsteins, wird ein Hinweis angezeigt; die Anfrage kann trotzdem fortgesetzt werden. Wenn der Dienst nicht erreichbar ist oder kein passender vollständiger Adresstreffer gefunden wird, öffnet sich die Anfrage-E-Mail nicht. Für automatischen E-Mail-Versand oder Datenspeicherung wäre ein eigener Formular-/Serverdienst erforderlich; dieser Entwurf bindet keinen solchen Dienst ein.
 
 ## Kostenlos veröffentlichen
 
@@ -66,6 +66,6 @@ Eine `.de`-Domain ist in der Regel kostenpflichtig, auch wenn die Website selbst
 Die Seite enthält einen Impressumsentwurf mit den von Ihnen angegebenen persönlichen Daten; die Privatanschrift ist damit öffentlich sichtbar, sobald die Website veröffentlicht wird. Einfach erklärt: Das **Impressum** sagt, wer das Unternehmen betreibt und unter welcher ladungsfähigen Adresse es erreichbar ist. Die **Datenschutzerklärung** sagt, welche Daten die Website verarbeitet und an wen sie übermittelt werden. Vor Veröffentlichung müssen Sie insbesondere ergänzen und prüfen:
 
 - **Impressum:** prüfen, ob der Entwurf für den konkreten Betrieb vollständig ist; die beantragte USt-IdNr. erst nach Erteilung ergänzen, falls erforderlich.
-- **Datenschutz:** Hosting-Anbieter und dessen tatsächliche Konfiguration, Kontaktanfragen über Gmail, externe Bild-/Schriftanbieter sowie die nur nach Zustimmung genutzte Adressprüfung von Photon.
+- **Datenschutz:** Hosting-Anbieter und dessen tatsächliche Konfiguration, Kontaktanfragen über Gmail, externe Bild-/Schriftanbieter sowie die Adressübermittlung an Photon bei der Prüfung.
 
 Dieser Entwurf ist keine Rechtsberatung. Lassen Sie die Angaben bei Bedarf fachkundig prüfen; nutzen Sie die Website nicht öffentlich, solange notwendige Pflichtangaben oder Datenschutzhinweise fehlen.
