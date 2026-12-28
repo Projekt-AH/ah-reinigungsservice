@@ -3,6 +3,8 @@
 ## Dateien
 
 - `index.html`: Texte, Abschnitte, Navigation und Bildpfade
+- `impressum.html`: Impressum
+- `datenschutz.html`: ausführliche Datenschutzhinweise
 - `styles.css`: Farben, Abstände, Schriftgrößen und Smartphone-Layout
 - `script.js`: Mobilmenü, Jahreszahl und E-Mail-Anfrageformular
 - `assets/favicon.svg`: kleines Symbol im Browser-Tab
@@ -25,7 +27,7 @@ Firmenname, E-Mail, Einsatzgebiet und Leistungsbeschreibungen sind direkt im HTM
 
 ## Bilder ändern und den Flyer verwenden
 
-Die Fotos sind aktuell als Bildadressen in `index.html` hinterlegt. Die Schriftarten werden über einen Google-Fonts-Import am Anfang von `styles.css` geladen. Jede Leistung hat ein `<img>`-Element mit `src` (Bildadresse) und `alt` (Bildbeschreibung). Für eigene Bilder:
+Die fünf Leistungsfotos sind aktuell als Bildadressen in `index.html` hinterlegt. Die Website verwendet Systemschriften des Geräts; Google Fonts wird nicht geladen. Jede Leistung hat ein `<img>`-Element mit `src` (Bildadresse) und `alt` (Bildbeschreibung). Für eigene Bilder:
 
 1. Einen Ordner `assets` neben `index.html` anlegen oder verwenden.
 2. Bilddatei, zum Beispiel `treppenhaus.webp`, dort ablegen.
@@ -33,7 +35,7 @@ Die Fotos sind aktuell als Bildadressen in `index.html` hinterlegt. Die Schrifta
 
 Du kannst deine eigenen Fotos hier hochladen. Für die fünf Leistungen sind je ein Bild für Treppenhaus, Praxis, Ferienwohnung, Büro und Haushalt am hilfreichsten. Am besten eignen sich helle, scharfe Bilder im Querformat, die du selbst aufgenommen hast oder für die du Nutzungsrechte hast.
 
-Den Flyer können Sie zum Beispiel als `assets/flyer.jpg` ablegen und in einem Bild-Element in `index.html` einbinden. Für schnelle Ladezeiten sind komprimierte WebP-Bilder empfehlenswert. Die derzeitigen Bilder und Schriftarten kommen von externen Anbietern; berücksichtigen Sie diese Nutzung in Ihrer Datenschutzerklärung. Lokal gespeicherte Bilder und lokal eingebundene Schriftarten vermeiden diese Anfragen an Dritte.
+Den Flyer können Sie zum Beispiel als `assets/flyer.jpg` ablegen und in einem Bild-Element in `index.html` einbinden. Für schnelle Ladezeiten sind komprimierte WebP-Bilder empfehlenswert. Die Leistungsbilder kommen derzeit von Unsplash; beim Anzeigen werden Bildanfragen an diesen Anbieter gestellt. Eigene, lokal gespeicherte Bilder vermeiden diese Drittanbieter-Anfragen.
 
 ## Neue Dienstleistung ergänzen
 
@@ -46,7 +48,7 @@ Das Layout der Karten entsteht automatisch aus dem CSS-Raster in `styles.css`.
 
 ## Anfrageformular
 
-Das Formular speichert keine Angaben auf der Website. Es prüft vor dem Öffnen einer E-Mail, ob die Einsatzadresse Straße, Hausnummer, fünfstellige PLZ und Ort enthält, und fragt Photon (Kartensuche auf Basis von OpenStreetMap-Daten) nach einem passenden Treffer. Die Prüfung startet per Klick auf „Adresse prüfen“ oder automatisch beim Absenden. Das ist eine Kartenabfrage, keine KI und keine amtliche Bestätigung; der Dienst kann eine Adresse übersehen oder falsch zuordnen. Die Adresse wird dafür an Photon übermittelt. Liegt ein gefundener Treffer außerhalb Schleswig-Holsteins, wird ein Hinweis angezeigt; die Anfrage kann trotzdem fortgesetzt werden. Wenn der Dienst nicht erreichbar ist oder kein passender vollständiger Adresstreffer gefunden wird, öffnet sich die Anfrage-E-Mail nicht. Für automatischen E-Mail-Versand oder Datenspeicherung wäre ein eigener Formular-/Serverdienst erforderlich; dieser Entwurf bindet keinen solchen Dienst ein.
+Das Formular speichert keine Angaben auf der Website. Es verlangt Straße, Hausnummer, fünfstellige PLZ und Ort und fragt Photon (Kartensuche auf Basis von OpenStreetMap-Daten) nach einem vollständigen Treffer. Die Prüfung startet per Klick auf „Adresse prüfen“ oder automatisch beim Absenden und übermittelt die Adresse an Photon. Das ist eine Kartenabfrage, keine KI und keine amtliche Bestätigung; der Dienst kann eine Adresse übersehen oder falsch zuordnen. Liegt ein Treffer außerhalb Schleswig-Holsteins, wird ein Hinweis angezeigt; die Anfrage kann trotzdem fortgesetzt werden. Ohne exakten Treffer oder wenn der Dienst nicht erreichbar ist, öffnet sich die Anfrage-E-Mail nicht. Für automatischen Versand oder Speicherung wäre ein eigener Formular-/Serverdienst erforderlich; dieser Entwurf bindet keinen solchen Dienst ein.
 
 ## Kostenlos veröffentlichen
 
@@ -63,9 +65,9 @@ Eine `.de`-Domain ist in der Regel kostenpflichtig, auch wenn die Website selbst
 
 ## Rechtliches vor dem Start
 
-Die Seite enthält einen Impressumsentwurf mit den von Ihnen angegebenen persönlichen Daten; die Privatanschrift ist damit öffentlich sichtbar, sobald die Website veröffentlicht wird. Einfach erklärt: Das **Impressum** sagt, wer das Unternehmen betreibt und unter welcher ladungsfähigen Adresse es erreichbar ist. Die **Datenschutzerklärung** sagt, welche Daten die Website verarbeitet und an wen sie übermittelt werden. Vor Veröffentlichung müssen Sie insbesondere ergänzen und prüfen:
+Die Seiten `impressum.html` und `datenschutz.html` enthalten die aktuell bekannten Angaben und Abläufe. Die Privatanschrift im Impressum ist öffentlich sichtbar. Einfach erklärt: Das **Impressum** sagt, wer das Unternehmen betreibt und unter welcher ladungsfähigen Adresse es erreichbar ist. Die **Datenschutzhinweise** erklären, welche Daten die Website verarbeitet und an wen sie übermittelt. Aktualisieren Sie diese Seiten, wenn Anbieter oder Abläufe geändert werden.
 
-- **Impressum:** prüfen, ob der Entwurf für den konkreten Betrieb vollständig ist; die beantragte USt-IdNr. erst nach Erteilung ergänzen, falls erforderlich.
-- **Datenschutz:** Hosting-Anbieter und dessen tatsächliche Konfiguration, Kontaktanfragen über Gmail, externe Bild-/Schriftanbieter sowie die Adressübermittlung an Photon bei der Prüfung.
+- **Impressum:** die beantragte USt-IdNr. erst nach Erteilung ergänzen, falls sie anzugeben ist.
+- **Datenschutz:** GitHub Pages, Gmail, Unsplash und Photon sowie die tatsächliche Weitergabe und Löschpraxis berücksichtigen.
 
-Dieser Entwurf ist keine Rechtsberatung. Lassen Sie die Angaben bei Bedarf fachkundig prüfen; nutzen Sie die Website nicht öffentlich, solange notwendige Pflichtangaben oder Datenschutzhinweise fehlen.
+Die Rechtstexte sind keine Rechtsberatung und sollten bei Bedarf fachkundig geprüft werden. Photon- und Unsplash-Bedingungen sowie eine mögliche Verarbeitung außerhalb des EWR sollten vor gewerblicher Nutzung überprüft werden.
