@@ -286,6 +286,8 @@ if (addressInput && addressStatus) {
     scheduleAddressCheck();
     if (parseAddress(addressInput.value)) {
       setAddressStatus("waiting", "Wir prüfen die Adresse automatisch, sobald du fertig bist.");
+    } else if (addressInput.value.trim()) {
+      setAddressStatus("incomplete", getIncompleteAddressMessage(addressInput.value));
     }
   });
   addressInput.addEventListener("blur", () => scheduleAddressCheck(0));
