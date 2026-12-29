@@ -48,24 +48,75 @@ function parseAddress(address) {
   if (postcodes.length !== 1) return null;
 
   const postcode = postcodes[0][1];
-  const withoutPostcode = trimmed.replace(postcodes[0][0], " ").replace(/[,.]+/g, " ");
-  const tokens = withoutPostcode.split(/\s+/).filter(Boolean);
-  const candidates = [];
+  const withoutPostcode = trimmed.replace(postcodes[0][0], " ").trim();
+  let streetAndNumber = "";
+  let locality = "";
+  const commaParts = withoutPostcode.split(",").map((part) => part.trim()).filter(Boolean);
+  if (commaParts.length >= 2) {
+    streetAndNumber = commaParts[0];
+    locality = commaParts.slice(1).join(" ");
+  } else {
+    const tokens = withoutPostcode.replace(/[,.]+/g, " ").split(/\s+/).filter(Boolean);
+    const numberIndex = tokens.findIndex((token) => /^\d+[a-z]?(?:[-/]\d+[a-z]?)?$/i.test(token));
+    if (numberIndex >= 0) {
+      streetAndNumber = tokens.slice(0, numberIndex + 1).join(" ");
+      locality = tokens.slice(numberIndex + 1).join(" ");
+    } else {
+      const streetType = /(?:straße|strasse|str\.?|weg|platz|allee|ring|gasse|damm|chaussee|stieg|ufer|markt|kamp|steig|graben|kai|wall|pfad)$/i;
+      const streetEndIndex = tokens.findIndex((token, index) => streetType.test(tokens.slice(0, index + 1).join(" ")));
+      if (streetEndIndex >= 0) {
+        streetAndNumber = tokens.slice(0, streetEndIndex + 1).join(" ");
+        locality = tokens.slice(streetEndIndex + 1).join(" ");
+      }
+    }
+  }
 
-  tokens.forEach((token, index) => {
-    if (!/^\d+[a-z]?(?:[-/]\d+[a-z]?)?$/i.test(token)) return;
-    const street = tokens.slice(0, index).join(" ");
-    const locality = tokens.slice(index + 1).join(" ");
-    if (!street || !locality) return;
-    candidates.push({
-      street,
-      houseNumber: token.replace(/\s+/g, "").toLocaleLowerCase("de"),
-      postcode,
-      locality,
-    });
-  });
+  streetAndNumber = streetAndNumber.replace(/[,.]+$/g, "").trim();
+  locality = locality.replace(/^[,.]+|[,.]+$/g, "").trim();
+  if (!streetAndNumber || !locality) return null;
 
-  return candidates.length ? candidates : null;
+  const tokens = streetAndNumber.split(/\s+/);
+  const lastToken = tokens[tokens.length - 1];
+  const hasHouseNumber = /^\d+[a-z]?(?:[-/]\d+[a-z]?)?$/i.test(lastToken);
+  const street = hasHouseNumber ? tokens.slice(0, -1).join(" ") : streetAndNumber;
+  const houseNumber = hasHouseNumber ? lastToken.replace(/\s+/g, "").toLocaleLowerCase("de") : null;
+  if (!street) return null;
+
+  return [{
+    street,
+    houseNumber,
+    postcode,
+    locality,
+  }];
+}
+
+function getIncompleteAddressMessage(address) {
+  const trimmed = address.trim();
+  if (!/\b\d{5}\b/.test(trimmed)) {
+    return "Es fehlt noch die Postleitzahl (fünfstellig).";
+  }
+
+  const withoutPostcode = trimmed.replace(/\b\d{5}\b/g, " ").trim();
+  const commaParts = withoutPostcode.split(",").map((part) => part.trim()).filter(Boolean);
+  if (commaParts.length >= 2) {
+    if (!commaParts[0]) return "Es fehlt noch die Straße.";
+    if (!commaParts.slice(1).join(" ").trim()) return "Es fehlt noch der Ort.";
+    return "Bitte prüfe Straße, Ort und Postleitzahl noch einmal.";
+  }
+
+  const tokens = withoutPostcode.replace(/[,.]+/g, " ").split(/\s+/).filter(Boolean);
+  const numberIndex = tokens.findIndex((token) => /^\d+[a-z]?(?:[-/]\d+[a-z]?)?$/i.test(token));
+  if (numberIndex >= 0) {
+    if (numberIndex === 0) return "Es fehlt noch die Straße.";
+    if (numberIndex === tokens.length - 1) return "Es fehlt noch der Ort.";
+    return "Bitte prüfe Straße und Ort noch einmal.";
+  }
+
+  const streetType = /(?:straße|strasse|str\.?|weg|platz|allee|ring|gasse|damm|chaussee|stieg|ufer|markt|kamp|steig|graben|kai|wall|pfad)$/i;
+  const streetEndIndex = tokens.findIndex((token, index) => streetType.test(tokens.slice(0, index + 1).join(" ")));
+  if (streetEndIndex < 0) return "Es fehlt noch die Straße.";
+  if (streetEndIndex === tokens.length - 1) return "Es fehlt noch der Ort.";
+  return "Bitte prüfe Straße, Ort und Postleitzahl noch einmal.";
 }
 
 function normalizeAddressPart(value) {
@@ -88,7 +139,7 @@ async function performAddressCheck() {
   const parsedCandidates = parseAddress(address);
   if (!parsedCandidates) {
     verifiedAddress = null;
-    setAddressStatus("error", "Bitte ergänze Straße, Hausnummer, Ort und PLZ – zum Beispiel „Maxstraße 14 Maxstadt 12345“.");
+    setAddressStatus("incomplete", getIncompleteAddressMessage(address));
     addressInput.focus();
     return false;
   }
@@ -161,10 +212,10 @@ async function performAddressCheck() {
       const resultLocalities = getLocalityNames(properties);
       return country === "de"
         && normalizeAddressPart(properties.street) !== ""
-        && normalizeAddressPart(properties.housenumber) !== ""
         && parsedCandidates.some((candidate) => (
           normalizeAddressPart(properties.street) === normalizeAddressPart(candidate.street)
-          && normalizeAddressPart(properties.housenumber) === normalizeAddressPart(candidate.houseNumber)
+          && (!candidate.houseNumber
+            || normalizeAddressPart(properties.housenumber) === normalizeAddressPart(candidate.houseNumber))
           && resultPostcode === candidate.postcode
           && resultLocalities.includes(normalizeAddressPart(candidate.locality))
         ));
@@ -216,9 +267,14 @@ function checkAddress() {
 
 function scheduleAddressCheck(delay = 900) {
   window.clearTimeout(addressCheckTimer);
-  if (!parseAddress(addressInput.value)) return;
+  const address = addressInput.value.trim();
+  if (!address) return;
   addressCheckTimer = window.setTimeout(() => {
-    const address = addressInput.value.trim();
+    if (!parseAddress(address)) {
+      verifiedAddress = null;
+      setAddressStatus("incomplete", getIncompleteAddressMessage(address));
+      return;
+    }
     if (!verifiedAddress || verifiedAddress.value !== address) checkAddress();
   }, delay);
 }

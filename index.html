@@ -202,12 +202,12 @@
             <option>Haushaltsreinigung</option>
             <option>Sonstige Anfrage</option>
           </select>
-          <label for="address">Vollständige Einsatzadresse <span aria-hidden="true">*</span></label>
+          <label for="address">Einsatzadresse <span aria-hidden="true">*</span></label>
           <div class="address-input-wrap">
             <input id="address" name="address" autocomplete="street-address" placeholder="z. B. Maxstraße 14 Maxstadt 12345" aria-describedby="address-help address-status" required>
             <span class="address-indicator" aria-hidden="true"></span>
           </div>
-          <p class="address-help" id="address-help">Schreib einfach Straße, Hausnummer, Ort und PLZ – Kommas sind nicht nötig. Sobald du fertig bist oder das Feld verlässt, prüfen wir zuerst Ort und PLZ, dann Straße und Hausnummer. Dafür wird die Adresse an Photon (photon.komoot.io, OpenStreetMap-Daten) übermittelt; die Prüfung ist keine amtliche Bestätigung.</p>
+          <p class="address-help" id="address-help">Schreib einfach Straße, Ort und PLZ – Kommas sind nicht nötig. Eine Hausnummer kannst du ergänzen, falls es eine gibt. Sobald du fertig bist oder das Feld verlässt, prüfen wir Ort und PLZ und gleichen danach die Straße ab. Dafür wird die Adresse an Photon (photon.komoot.io, OpenStreetMap-Daten) übermittelt; die Prüfung ist keine amtliche Bestätigung.</p>
           <p class="form-status address-status" id="address-status" aria-live="polite"></p>
           <label for="message">Ihre Nachricht <span aria-hidden="true">*</span></label>
           <textarea id="message" name="message" rows="4" required placeholder="Zum Beispiel: Ort, Räume und gewünschter Zeitraum"></textarea>
