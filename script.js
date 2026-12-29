@@ -30,6 +30,18 @@ let addressCheckInProgress = false;
 let addressCheckPromise = null;
 let addressCheckTimer = null;
 
+function setAddressStatus(state, message) {
+  addressStatus.dataset.state = state;
+  addressInput.dataset.checkState = state;
+  addressStatus.textContent = message;
+}
+
+function clearAddressStatus() {
+  addressInput.removeAttribute("data-check-state");
+  addressStatus.textContent = "";
+  delete addressStatus.dataset.state;
+}
+
 function parseAddress(address) {
   const trimmed = address.trim().replace(/\s+/g, " ");
   const postcodes = [...trimmed.matchAll(/\b(\d{5})\b/g)];
@@ -76,8 +88,7 @@ async function performAddressCheck() {
   const parsedCandidates = parseAddress(address);
   if (!parsedCandidates) {
     verifiedAddress = null;
-    addressStatus.dataset.state = "error";
-    addressStatus.textContent = "Schreib bitte Straße, Hausnummer, Ort und fünfstellige PLZ dazu, zum Beispiel „Maxstraße 14 Maxstadt 12345“.";
+    setAddressStatus("error", "Bitte ergänze Straße, Hausnummer, Ort und PLZ – zum Beispiel „Maxstraße 14 Maxstadt 12345“.");
     addressInput.focus();
     return false;
   }
@@ -85,8 +96,7 @@ async function performAddressCheck() {
   const postcode = parsedCandidates[0].postcode;
   const localities = [...new Set(parsedCandidates.map((candidate) => candidate.locality))];
   addressCheckInProgress = true;
-  addressStatus.dataset.state = "checking";
-  addressStatus.textContent = "Schritt 1 von 2: Ort und Postleitzahl werden geprüft …";
+  setAddressStatus("checking", "Schritt 1 von 2: Ort und PLZ werden geprüft …");
 
   try {
     const fetchPhoton = async (query) => {
@@ -114,8 +124,7 @@ async function performAddressCheck() {
 
     if (addressInput.value.trim() !== address) {
       verifiedAddress = null;
-      addressStatus.dataset.state = "error";
-      addressStatus.textContent = "Die Adresse wurde während der Prüfung geändert. Bitte starte die Prüfung für die neue Eingabe erneut.";
+      setAddressStatus("error", "Die Adresse hat sich geändert. Wir prüfen die neue Eingabe gleich noch einmal.");
       return false;
     }
 
@@ -131,19 +140,17 @@ async function performAddressCheck() {
 
     if (!locationFeature) {
       verifiedAddress = null;
-      addressStatus.dataset.state = "error";
-      addressStatus.textContent = "Ort und Postleitzahl konnten wir noch nicht gemeinsam finden. Bitte prüfe die PLZ und den Ortsnamen.";
+      setAddressStatus("error", "Ort und PLZ konnten wir noch nicht gemeinsam finden. Bitte überprüfe deine Adresse.");
       return false;
     }
 
-    addressStatus.textContent = "Schritt 2 von 2: Straße und Hausnummer werden abgeglichen …";
+    setAddressStatus("checking", "Schritt 2 von 2: Straße und Hausnummer werden geprüft …");
     const fullAddressData = await fetchPhoton(address);
     const addressFeatures = Array.isArray(fullAddressData.features) ? fullAddressData.features : [];
 
     if (addressInput.value.trim() !== address) {
       verifiedAddress = null;
-      addressStatus.dataset.state = "error";
-      addressStatus.textContent = "Die Adresse wurde während der Prüfung geändert. Bitte starte die Prüfung für die neue Eingabe erneut.";
+      setAddressStatus("error", "Die Adresse hat sich geändert. Wir prüfen die neue Eingabe gleich noch einmal.");
       return false;
     }
 
@@ -165,31 +172,33 @@ async function performAddressCheck() {
 
     if (!matchingFeature) {
       verifiedAddress = null;
-      addressStatus.dataset.state = "error";
-      addressStatus.textContent = "Ort und PLZ passen. Straße und Hausnummer konnten wir noch nicht eindeutig finden – bitte prüfe die Schreibweise.";
+      setAddressStatus("error", "Ort und PLZ stimmen. Straße oder Hausnummer konnten wir nicht finden – bitte überprüfe die Schreibweise.");
       return false;
     }
 
     const state = String(matchingFeature.properties.state || locationFeature.properties.state || "").toLocaleLowerCase("de");
     if (!state) {
       verifiedAddress = null;
-      addressStatus.dataset.state = "unverified";
-      addressStatus.textContent = "Adresse gefunden, aber das Bundesland war nicht eindeutig. Bitte versuche es noch einmal.";
+      setAddressStatus("unverified", "Adresse gefunden, aber das Bundesland ist nicht eindeutig. Bitte versuche es noch einmal.");
       return false;
     }
     const isInSchleswigHolstein = state.includes("schleswig-holstein");
     verifiedAddress = { value: address, isInSchleswigHolstein };
-    addressStatus.dataset.state = isInSchleswigHolstein ? "success" : "outside";
-    addressStatus.textContent = isInSchleswigHolstein
-      ? "Danke! Wir haben Ort, PLZ, Straße und Hausnummer in Schleswig-Holstein gefunden."
-      : "Adresse gefunden. Der Ort liegt laut Kartendienst außerhalb Schleswig-Holsteins; dein Anliegen kannst du trotzdem senden.";
+    setAddressStatus(
+      isInSchleswigHolstein ? "success" : "outside",
+      isInSchleswigHolstein
+        ? "Deine Adresse ist richtig – wir haben sie in Schleswig-Holstein gefunden."
+        : "Adresse gefunden, aber außerhalb Schleswig-Holsteins. Du kannst deine Anfrage trotzdem senden.",
+    );
     return true;
   } catch (error) {
     verifiedAddress = null;
-    addressStatus.dataset.state = "error";
-    addressStatus.textContent = error.name === "AbortError"
-      ? "Die Prüfung dauerte zu lange. Bitte versuche es erneut."
-      : "Der Kartendienst ist gerade nicht erreichbar. Bitte versuche es später erneut.";
+    setAddressStatus(
+      "error",
+      error.name === "AbortError"
+        ? "Die Prüfung dauert zu lange. Bitte überprüfe deine Adresse und versuche es erneut."
+        : "Der Adressdienst ist gerade nicht erreichbar. Bitte versuche es später erneut.",
+    );
     return false;
   } finally {
     addressCheckInProgress = false;
@@ -217,12 +226,10 @@ function scheduleAddressCheck(delay = 900) {
 if (addressInput && addressStatus) {
   addressInput.addEventListener("input", () => {
     verifiedAddress = null;
-    addressStatus.textContent = "";
-    delete addressStatus.dataset.state;
+    clearAddressStatus();
     scheduleAddressCheck();
     if (parseAddress(addressInput.value)) {
-      addressStatus.dataset.state = "waiting";
-      addressStatus.textContent = "Wir prüfen die Adresse automatisch, sobald du fertig bist.";
+      setAddressStatus("waiting", "Wir prüfen die Adresse automatisch, sobald du fertig bist.");
     }
   });
   addressInput.addEventListener("blur", () => scheduleAddressCheck(0));

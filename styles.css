@@ -150,10 +150,21 @@ h2 { margin-bottom: 19px; color: var(--navy); font-size: clamp(2.4rem, 4vw, 3.65
 .contact-form textarea { min-height: 112px; resize: vertical; }
 .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--blue); outline: 2px solid #264b6926; }
 .address-help { margin: 6px 0 0; color: var(--muted); font-size: .73rem; line-height: 1.5; }
+.address-input-wrap { position: relative; }
+.contact-form .address-input-wrap input { padding-right: 42px; }
+.address-indicator { position: absolute; top: 50%; right: 13px; display: none; width: 23px; height: 23px; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.15rem; font-weight: 700; line-height: 1; pointer-events: none; transform: translateY(-50%); }
+.address-input-wrap:has(input[data-check-state="success"]) .address-indicator { display: flex; color: #fff; background: #287348; }
+.address-input-wrap:has(input[data-check-state="success"]) .address-indicator::before { content: "✓"; }
+.address-input-wrap:has(input[data-check-state="error"]) .address-indicator { display: flex; color: #fff; background: #aa382f; }
+.address-input-wrap:has(input[data-check-state="error"]) .address-indicator::before { content: "×"; }
+.address-input-wrap:has(input[data-check-state="success"]) input { border-color: #287348; }
+.address-input-wrap:has(input[data-check-state="error"]) input { border-color: #aa382f; }
 .address-status[data-state="error"] { color: #963d33; }
 .address-status[data-state="success"] { color: #245c3a; }
 .address-status[data-state="outside"], .address-status[data-state="unverified"] { color: #81601f; }
 .address-status[data-state="waiting"] { color: var(--muted); }
+.address-status[data-state="error"] { display: flex; align-items: flex-start; gap: 6px; }
+.address-status[data-state="error"]::before { flex: 0 0 auto; content: "×"; font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
 .button-navy { width: 100%; margin-top: 17px; color: white; background: var(--navy); cursor: pointer; }
 .button-navy:hover { background: #1a3b5d; }
 .form-status { min-height: 1.4em; margin: 9px 0 0; color: #245c3a; font-size: .8rem; }
