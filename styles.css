@@ -150,12 +150,10 @@ h2 { margin-bottom: 19px; color: var(--navy); font-size: clamp(2.4rem, 4vw, 3.65
 .contact-form textarea { min-height: 112px; resize: vertical; }
 .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--blue); outline: 2px solid #264b6926; }
 .address-help { margin: 6px 0 0; color: var(--muted); font-size: .73rem; line-height: 1.5; }
-.address-check.button-quiet { width: 100%; min-height: 44px; margin-top: 10px; border-color: var(--navy); color: var(--navy); background: white; cursor: pointer; }
-.address-check.button-quiet:hover { color: white; background: var(--navy); }
-.address-check:disabled { cursor: wait; opacity: .7; }
 .address-status[data-state="error"] { color: #963d33; }
 .address-status[data-state="success"] { color: #245c3a; }
 .address-status[data-state="outside"], .address-status[data-state="unverified"] { color: #81601f; }
+.address-status[data-state="waiting"] { color: var(--muted); }
 .button-navy { width: 100%; margin-top: 17px; color: white; background: var(--navy); cursor: pointer; }
 .button-navy:hover { background: #1a3b5d; }
 .form-status { min-height: 1.4em; margin: 9px 0 0; color: #245c3a; font-size: .8rem; }

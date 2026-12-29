@@ -24,10 +24,11 @@ if (year) year.textContent = String(new Date().getFullYear());
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
 const addressInput = document.querySelector("#address");
-const addressCheckButton = document.querySelector("#check-address");
 const addressStatus = document.querySelector("#address-status");
 let verifiedAddress = null;
 let addressCheckInProgress = false;
+let addressCheckPromise = null;
+let addressCheckTimer = null;
 
 function parseAddress(address) {
   const trimmed = address.trim().replace(/\s+/g, " ");
@@ -70,7 +71,7 @@ function getLocalityNames(properties) {
     .map(normalizeAddressPart);
 }
 
-async function checkAddress() {
+async function performAddressCheck() {
   const address = addressInput.value.trim();
   const parsedCandidates = parseAddress(address);
   if (!parsedCandidates) {
@@ -84,8 +85,6 @@ async function checkAddress() {
   const postcode = parsedCandidates[0].postcode;
   const localities = [...new Set(parsedCandidates.map((candidate) => candidate.locality))];
   addressCheckInProgress = true;
-  addressCheckButton.disabled = true;
-  addressCheckButton.setAttribute("aria-busy", "true");
   addressStatus.dataset.state = "checking";
   addressStatus.textContent = "Schritt 1 von 2: Ort und Postleitzahl werden geprüft …";
 
@@ -194,35 +193,56 @@ async function checkAddress() {
     return false;
   } finally {
     addressCheckInProgress = false;
-    addressCheckButton.disabled = false;
-    addressCheckButton.removeAttribute("aria-busy");
+    if (addressInput.value.trim() !== address) scheduleAddressCheck(250);
   }
 }
 
-if (addressInput && addressCheckButton && addressStatus) {
-  addressCheckButton.addEventListener("click", checkAddress);
+function checkAddress() {
+  if (addressCheckPromise) return addressCheckPromise;
+  addressCheckPromise = performAddressCheck().finally(() => {
+    addressCheckPromise = null;
+  });
+  return addressCheckPromise;
+}
+
+function scheduleAddressCheck(delay = 900) {
+  window.clearTimeout(addressCheckTimer);
+  if (!parseAddress(addressInput.value)) return;
+  addressCheckTimer = window.setTimeout(() => {
+    const address = addressInput.value.trim();
+    if (!verifiedAddress || verifiedAddress.value !== address) checkAddress();
+  }, delay);
+}
+
+if (addressInput && addressStatus) {
   addressInput.addEventListener("input", () => {
     verifiedAddress = null;
     addressStatus.textContent = "";
     delete addressStatus.dataset.state;
+    scheduleAddressCheck();
+    if (parseAddress(addressInput.value)) {
+      addressStatus.dataset.state = "waiting";
+      addressStatus.textContent = "Wir prüfen die Adresse automatisch, sobald du fertig bist.";
+    }
   });
+  addressInput.addEventListener("blur", () => scheduleAddressCheck(0));
 }
 
 if (contactForm && formStatus && addressInput) {
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!contactForm.reportValidity()) return;
-    if (addressCheckInProgress) {
-      formStatus.textContent = "Die Adressprüfung läuft noch. Bitte warte auf das Ergebnis und klicke dann erneut.";
-      return;
-    }
 
     const values = new FormData(contactForm);
     const address = String(values.get("address") || "").trim();
     if (!verifiedAddress || verifiedAddress.value !== address) {
+      window.clearTimeout(addressCheckTimer);
+      formStatus.textContent = addressCheckInProgress
+        ? "Die Adressprüfung läuft noch – einen kleinen Moment bitte."
+        : "Wir prüfen die Adresse noch kurz …";
       const isVerified = await checkAddress();
       if (!isVerified) {
-        formStatus.textContent = "Die E-Mail wurde noch nicht vorbereitet. Bitte korrigiere die Adresse und lasse sie erfolgreich abgleichen.";
+        formStatus.textContent = "Die E-Mail ist noch nicht vorbereitet. Bitte prüfe die Rückmeldung bei der Adresseingabe.";
         addressInput.focus();
         return;
       }
