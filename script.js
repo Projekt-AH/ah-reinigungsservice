@@ -31,7 +31,7 @@ let addressCheckInProgress = false;
 
 function parseAddress(address) {
   const trimmed = address.trim().replace(/\s+/g, " ");
-  const postalMatch = trimmed.match(/^(.+?)\s*,?\s+(\d{5})\s+(.+)$/);
+  const postalMatch = trimmed.match(/^(.+?)(?:\s*,\s*|\s+)(\d{5})\s+(.+)$/);
   if (!postalMatch) return null;
 
   const streetAndNumber = postalMatch[1].trim().replace(/,\s*$/, "");
